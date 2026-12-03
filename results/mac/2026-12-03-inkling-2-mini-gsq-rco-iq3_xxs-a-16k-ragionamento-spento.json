@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "id": "2026-12-03-inkling-2-mini-gsq-rco-iq3_xxs-a-16k-ragionamento-spento",
+ "platform": "mac",
+ "author": "Pietro",
+ "date": "2026-12-03",
+ "category": "speed",
+ "status": "ok",
+ "title": "Inkling-2-Mini GSQ-RCO IQ3_XXS a 16K (ragionamento spento)",
+ "reference": false,
+ "model": {
+  "name": "Inkling-2-Mini-GSQ-RCO-IQ3_XXS",
+  "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+  "quant": "IQ3_XXS",
+  "size_gb": 10.61
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "v1.1.0",
+  "args": [
+   "-c",
+   "16384",
+   "--cache-type-k",
+   "q4_0",
+   "--cache-type-v",
+   "q4_0",
+   "-b",
+   "512",
+   "-ub",
+   "256",
+   "--dry-multiplier",
+   "0.5",
+   "--dry-allowed-length",
+   "8",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "hardware": {
+  "chip": "Apple M4 (10-core GPU)",
+  "ram_gb": 16.0,
+  "os": "macOS 26.6"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 16.9,
+  "tps_media": 16.9,
+  "tps_by_type": {
+   "codice": 17.2,
+   "storia": 17.1,
+   "ragionamento": 16.7,
+   "json": 16.4
+  },
+  "tps_method": "timings"
+ },
+ "notes": "",
+ "tags": [],
+ "summary": "16.9 t/s medi su 4 tipi di prompt (core-speed v1), 16.9 t/s mediana."
+}

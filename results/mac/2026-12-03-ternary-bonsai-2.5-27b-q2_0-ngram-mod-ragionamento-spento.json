@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "id": "2026-12-03-ternary-bonsai-2.5-27b-q2_0-ngram-mod-ragionamento-spento",
+ "platform": "mac",
+ "author": "Pietro",
+ "date": "2026-12-03",
+ "category": "speed",
+ "status": "ok",
+ "title": "Ternary-Bonsai-2.5-27B Q2_0 (ngram-mod, ragionamento spento)",
+ "reference": false,
+ "model": {
+  "name": "Ternary-Bonsai-2.5-27B-Q2_0",
+  "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+  "quant": "Q2_0",
+  "size_gb": 7.67
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "v1.1.0",
+  "args": [
+   "-c",
+   "65536",
+   "--cache-type-k",
+   "q4_0",
+   "--cache-type-v",
+   "q4_0",
+   "-b",
+   "512",
+   "-ub",
+   "256",
+   "--spec-type",
+   "ngram-mod",
+   "--dry-multiplier",
+   "0.5",
+   "--dry-allowed-length",
+   "8",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "hardware": {
+  "chip": "Apple M4 (10-core GPU)",
+  "ram_gb": 16.0,
+  "os": "macOS 26.6"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 11.7,
+  "tps_media": 17.0,
+  "tps_by_type": {
+   "codice": 19.6,
+   "storia": 16.9,
+   "ragionamento": 19.7,
+   "json": 11.7
+  },
+  "tps_method": "timings",
+  "draft_acceptance_pct": 86.2
+ },
+ "notes": "",
+ "tags": [],
+ "summary": "17.0 t/s medi su 4 tipi di prompt (core-speed v1), 11.7 t/s mediana. Accettazione drafter 86.2%."
+}

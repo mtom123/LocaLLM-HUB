@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "id": "2026-12-03-deepseek-v4.1-flash-distill-qwen-9b-q4_k_m-ngram-mod-ragionamento-spento",
+ "platform": "mac",
+ "author": "Pietro",
+ "date": "2026-12-03",
+ "category": "speed",
+ "status": "ok",
+ "title": "DeepSeek-V4.1-Flash Distill Qwen-9B Q4_K_M (ngram-mod, ragionamento spento)",
+ "reference": false,
+ "model": {
+  "name": "DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-Q4_K_M",
+  "repo": "Jackrong/DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-GGUF",
+  "quant": "Q4_K_M",
+  "size_gb": 5.78
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "v1.1.0",
+  "args": [
+   "-c",
+   "65536",
+   "--cache-type-k",
+   "q4_0",
+   "--cache-type-v",
+   "q4_0",
+   "-b",
+   "512",
+   "-ub",
+   "256",
+   "--spec-type",
+   "ngram-mod",
+   "--dry-multiplier",
+   "0.5",
+   "--dry-allowed-length",
+   "8",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "hardware": {
+  "chip": "Apple M4 (10-core GPU)",
+  "ram_gb": 16.0,
+  "os": "macOS 26.6"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 18.7,
+  "tps_media": 26.4,
+  "tps_by_type": {
+   "codice": 24.8,
+   "storia": 19.7,
+   "ragionamento": 18.7,
+   "json": 42.5
+  },
+  "tps_method": "timings",
+  "draft_acceptance_pct": 80.4
+ },
+ "notes": "",
+ "tags": [],
+ "summary": "26.4 t/s medi su 4 tipi di prompt (core-speed v1), 18.7 t/s mediana. Accettazione drafter 80.4%."
+}

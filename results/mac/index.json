@@ -1,8 +1,259 @@
 {
  "platform": "mac",
- "count": 88,
+ "count": 98,
  "hidden_failed": 5,
  "experiments": [
+  {
+   "id": "2026-12-03-ternary-bonsai-2.5-27b-q2_0-qualita",
+   "file": "results/mac/2026-12-03-ternary-bonsai-2.5-27b-q2_0-qualita.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "other",
+   "status": "ok",
+   "title": "Ternary-Bonsai-2.5-27B Q2_0: qualita (duro, agente, OMP)",
+   "summary": "Ternary-Bonsai-2.5-27B Q2_0: duro n=15 71.2 (42/59); agente 12/12.",
+   "model": "Ternary-Bonsai-2.5-27B",
+   "repo": null,
+   "quant": "Q2_0",
+   "size_gb": 7.67,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "duro_pct": 71.2,
+    "agente_pct": 100.0,
+    "humaneval": 93.3
+   },
+   "ctx": 65536,
+   "tags": [
+    "ternario",
+    "nuovi-dicembre"
+   ]
+  },
+  {
+   "id": "2026-12-03-ternary-bonsai-2.5-27b-q2_0-ngram-mod-ragionamento-spento",
+   "file": "results/mac/2026-12-03-ternary-bonsai-2.5-27b-q2_0-ngram-mod-ragionamento-spento.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "speed",
+   "status": "ok",
+   "title": "Ternary-Bonsai-2.5-27B Q2_0 (ngram-mod, ragionamento spento)",
+   "summary": "17.0 t/s medi su 4 tipi di prompt (core-speed v1), 11.7 t/s mediana. Accettazione drafter 86.2%.",
+   "model": "Ternary-Bonsai-2.5-27B-Q2_0",
+   "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+   "quant": "Q2_0",
+   "size_gb": 7.67,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "decode_tps_1": 11.7,
+    "tps_media": 17.0,
+    "draft_acceptance_pct": 86.2
+   },
+   "ctx": 65536,
+   "tags": []
+  },
+  {
+   "id": "2026-12-03-ternary-bonsai-2.5-27b-q2_0-con-testa-mtp-ngram-mod-ragionamento-spento",
+   "file": "results/mac/2026-12-03-ternary-bonsai-2.5-27b-q2_0-con-testa-mtp-ngram-mod-ragionamento-spento.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "speed",
+   "status": "ok",
+   "title": "Ternary-Bonsai-2.5-27B Q2_0 con testa MTP + ngram-mod (ragionamento spento)",
+   "summary": "22.0 t/s medi su 4 tipi di prompt (core-speed v1), 18.9 t/s mediana. Accettazione drafter 79.1%.",
+   "model": "Ternary-Bonsai-2.5-27B-Q2_0-mtp",
+   "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+   "quant": "Q2_0-mtp",
+   "size_gb": 7.91,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "decode_tps_1": 18.9,
+    "tps_media": 22.0,
+    "draft_acceptance_pct": 79.1
+   },
+   "ctx": 65536,
+   "tags": []
+  },
+  {
+   "id": "2026-12-03-ternary-bonsai-2.5-27b-q2_0-con-testa-mtp-draft-mtp-ragionamento-spento",
+   "file": "results/mac/2026-12-03-ternary-bonsai-2.5-27b-q2_0-con-testa-mtp-draft-mtp-ragionamento-spento.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "speed",
+   "status": "ok",
+   "title": "Ternary-Bonsai-2.5-27B Q2_0 con testa MTP (draft-mtp, ragionamento spento)",
+   "summary": "14.6 t/s medi su 4 tipi di prompt (core-speed v1), 15.2 t/s mediana. Accettazione drafter 66.4%.",
+   "model": "Ternary-Bonsai-2.5-27B-Q2_0-mtp",
+   "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+   "quant": "Q2_0-mtp",
+   "size_gb": 7.91,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "decode_tps_1": 15.2,
+    "tps_media": 14.6,
+    "draft_acceptance_pct": 66.4
+   },
+   "ctx": 65536,
+   "tags": []
+  },
+  {
+   "id": "2026-12-03-inkling-2-mini-iq3xxs-16k-qualita",
+   "file": "results/mac/2026-12-03-inkling-2-mini-iq3xxs-16k-qualita.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "other",
+   "status": "ok",
+   "title": "Inkling-2-Mini (GSQ-RCO) IQ3_XXS: qualita (duro, agente, OMP)",
+   "summary": "Inkling-2-Mini (GSQ-RCO) IQ3_XXS: duro n=15 64.4 (38/59); agente 12/12.",
+   "model": "Inkling-2-Mini (GSQ-RCO)",
+   "repo": null,
+   "quant": "IQ3_XXS",
+   "size_gb": 10.61,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "duro_pct": 64.4,
+    "agente_pct": 100.0,
+    "humaneval": 80.0
+   },
+   "ctx": 16384,
+   "tags": [
+    "looped-moe",
+    "nuovi-dicembre"
+   ]
+  },
+  {
+   "id": "2026-12-03-inkling-2-mini-gsq-rco-iq3_xxs-a-16k-ragionamento-spento",
+   "file": "results/mac/2026-12-03-inkling-2-mini-gsq-rco-iq3_xxs-a-16k-ragionamento-spento.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "speed",
+   "status": "ok",
+   "title": "Inkling-2-Mini GSQ-RCO IQ3_XXS a 16K (ragionamento spento)",
+   "summary": "16.9 t/s medi su 4 tipi di prompt (core-speed v1), 16.9 t/s mediana.",
+   "model": "Inkling-2-Mini-GSQ-RCO-IQ3_XXS",
+   "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+   "quant": "IQ3_XXS",
+   "size_gb": 10.61,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "decode_tps_1": 16.9,
+    "tps_media": 16.9
+   },
+   "ctx": 16384,
+   "tags": []
+  },
+  {
+   "id": "2026-12-03-deepseek-v4.1-flash-distill-qwen-9b-q4km-qualita",
+   "file": "results/mac/2026-12-03-deepseek-v4.1-flash-distill-qwen-9b-q4km-qualita.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "other",
+   "status": "ok",
+   "title": "DeepSeek-V4.1-Flash-1017 Distill Qwen-9B Q4_K_M: qualita (duro, agente, OMP)",
+   "summary": "DeepSeek-V4.1-Flash-1017 Distill Qwen-9B Q4_K_M: duro n=15 72.9 (43/59); agente 12/12; duro n=30 72.9 (86/118); lungo 62K richiamo 2/2, decode 13.7 t/s; OMP 4/6; con ragionamento acceso (budget 4096) duro n=8 78.9 (30/38), 62 s/domanda.",
+   "model": "DeepSeek-V4.1-Flash-1017 Distill Qwen-9B",
+   "repo": null,
+   "quant": "Q4_K_M",
+   "size_gb": 5.78,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "duro_pct": 72.9,
+    "agente_pct": 100.0,
+    "humaneval": 70.0
+   },
+   "ctx": 65536,
+   "tags": [
+    "distill",
+    "nuovi-dicembre"
+   ]
+  },
+  {
+   "id": "2026-12-03-deepseek-v4.1-flash-distill-qwen-9b-q4_k_m-ngram-mod-ragionamento-spento",
+   "file": "results/mac/2026-12-03-deepseek-v4.1-flash-distill-qwen-9b-q4_k_m-ngram-mod-ragionamento-spento.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "speed",
+   "status": "ok",
+   "title": "DeepSeek-V4.1-Flash Distill Qwen-9B Q4_K_M (ngram-mod, ragionamento spento)",
+   "summary": "26.4 t/s medi su 4 tipi di prompt (core-speed v1), 18.7 t/s mediana. Accettazione drafter 80.4%.",
+   "model": "DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-Q4_K_M",
+   "repo": "Jackrong/DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-GGUF",
+   "quant": "Q4_K_M",
+   "size_gb": 5.78,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "decode_tps_1": 18.7,
+    "tps_media": 26.4,
+    "draft_acceptance_pct": 80.4
+   },
+   "ctx": 65536,
+   "tags": []
+  },
+  {
+   "id": "2026-12-03-agents-a1-reap-192-iq3_xxs-su-llama.cpp-v1.1.0-ngram-mod",
+   "file": "results/mac/2026-12-03-agents-a1-reap-192-iq3_xxs-su-llama.cpp-v1.1.0-ngram-mod.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "speed",
+   "status": "ok",
+   "title": "Agents-A1 REAP-192 IQ3_XXS su llama.cpp v1.1.0 (ngram-mod)",
+   "summary": "50.0 t/s medi su 4 tipi di prompt (core-speed v1), 37.6 t/s mediana. Accettazione drafter 67.5%.",
+   "model": "Agents-A1-REAP192-iq3",
+   "repo": "",
+   "quant": "IQ3_XXS",
+   "size_gb": 10.92,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "decode_tps_1": 37.6,
+    "tps_media": 50.0,
+    "draft_acceptance_pct": 67.5
+   },
+   "ctx": 65536,
+   "tags": []
+  },
+  {
+   "id": "2026-12-03-agents-a1-reap-192-iq3-ragionamento-acceso-qualita",
+   "file": "results/mac/2026-12-03-agents-a1-reap-192-iq3-ragionamento-acceso-qualita.json",
+   "platform": "mac",
+   "author": "Pietro",
+   "date": "2026-12-03",
+   "category": "other",
+   "status": "ok",
+   "title": "Agents-A1 REAP-192 IQ3_XXS con ragionamento acceso: duro n=8",
+   "summary": "REAP-192 con ragionamento acceso: duro n=8 68.4 (26/38), 31.6% troncate a budget 4096. Peggio che a ragionamento spento: tenere --reasoning off.",
+   "model": "Agents-A1",
+   "repo": null,
+   "quant": "expert IQ3_XXS, resto Q4_K_M",
+   "size_gb": 10.92,
+   "engine": "llama.cpp",
+   "ref": false,
+   "headline": {
+    "duro_pct": 68.4,
+    "humaneval": 75.0
+   },
+   "ctx": 65536,
+   "tags": [
+    "reap",
+    "a1-fork",
+    "nuovi-dicembre"
+   ]
+  },
   {
    "id": "2026-11-14-agents-a1-reap-200-iq3_xxs-classifica-reap-da-q4_k_m-solo-ngram-mod",
    "file": "results/mac/2026-11-14-agents-a1-reap-200-iq3_xxs-classifica-reap-da-q4_k_m-solo-ngram-mod.json",

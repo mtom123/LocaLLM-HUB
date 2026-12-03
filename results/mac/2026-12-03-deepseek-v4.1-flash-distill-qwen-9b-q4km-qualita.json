@@ -1,0 +1,82 @@
+{
+ "schema": 1,
+ "id": "2026-12-03-deepseek-v4.1-flash-distill-qwen-9b-q4km-qualita",
+ "platform": "mac",
+ "author": "Pietro",
+ "date": "2026-12-03",
+ "category": "other",
+ "status": "ok",
+ "title": "DeepSeek-V4.1-Flash-1017 Distill Qwen-9B Q4_K_M: qualita (duro, agente, OMP)",
+ "reference": false,
+ "model": {
+  "name": "DeepSeek-V4.1-Flash-1017 Distill Qwen-9B",
+  "repo": null,
+  "quant": "Q4_K_M",
+  "size_gb": 5.78
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "v1.1.0",
+  "args": [
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--parallel",
+   "1",
+   "--cache-ram",
+   "512",
+   "--jinja",
+   "-c",
+   "65536",
+   "--cache-type-k",
+   "q4_0",
+   "--cache-type-v",
+   "q4_0",
+   "--spec-type",
+   "ngram-mod",
+   "--dry-multiplier",
+   "0.5",
+   "--dry-allowed-length",
+   "8",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "hardware": {
+  "chip": "Apple M4 (10-core GPU)",
+  "ram_gb": 16,
+  "os": "macOS 26.6"
+ },
+ "benchmark": {
+  "suite": "duro-v1 + agente",
+  "version": "1",
+  "harness": "benchmarks/mac-pietro/duro.py --sets=math,code,mbpp,mmlu --jobs=1; agente.py; lungo.py --max=62000; omp_agente.py --snello --profile=locale"
+ },
+ "metrics": {
+  "duro_pct": 72.9,
+  "math": 76.7,
+  "humaneval": 70.0,
+  "mbpp": 70.0,
+  "mmlu": 75.0,
+  "n": 118,
+  "secondi_domanda": 25.3,
+  "troncate_pct": 8.5,
+  "agente_pct": 100.0,
+  "agente_secondi_compito": 16.5,
+  "lungo_richiamo": "2/2",
+  "lungo_prefill_tps": 144.1,
+  "lungo_decode_tps": 13.7,
+  "omp_pieni": "4/6",
+  "think_duro_pct": 78.9,
+  "think_n": 38,
+  "think_secondi_domanda": 62.3,
+  "think_troncate_pct": 7.9
+ },
+ "summary": "DeepSeek-V4.1-Flash-1017 Distill Qwen-9B Q4_K_M: duro n=15 72.9 (43/59); agente 12/12; duro n=30 72.9 (86/118); lungo 62K richiamo 2/2, decode 13.7 t/s; OMP 4/6; con ragionamento acceso (budget 4096) duro n=8 78.9 (30/38), 62 s/domanda.",
+ "notes": "Velocita ~26 t/s (ngram-mod). Con ragionamento acceso REAP-192 sullo stesso test fa 68.4 (26/38, 31.6% troncate).",
+ "tags": [
+  "distill",
+  "nuovi-dicembre"
+ ]
+}

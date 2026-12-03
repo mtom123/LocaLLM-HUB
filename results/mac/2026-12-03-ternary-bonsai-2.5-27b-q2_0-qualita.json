@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "id": "2026-12-03-ternary-bonsai-2.5-27b-q2_0-qualita",
+ "platform": "mac",
+ "author": "Pietro",
+ "date": "2026-12-03",
+ "category": "other",
+ "status": "ok",
+ "title": "Ternary-Bonsai-2.5-27B Q2_0: qualita (duro, agente, OMP)",
+ "reference": false,
+ "model": {
+  "name": "Ternary-Bonsai-2.5-27B",
+  "repo": null,
+  "quant": "Q2_0",
+  "size_gb": 7.67
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "v1.1.0",
+  "args": [
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--parallel",
+   "1",
+   "--cache-ram",
+   "512",
+   "--jinja",
+   "-c",
+   "65536",
+   "--cache-type-k",
+   "q4_0",
+   "--cache-type-v",
+   "q4_0",
+   "--spec-type",
+   "ngram-mod",
+   "--dry-multiplier",
+   "0.5",
+   "--dry-allowed-length",
+   "8",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "hardware": {
+  "chip": "Apple M4 (10-core GPU)",
+  "ram_gb": 16,
+  "os": "macOS 26.6"
+ },
+ "benchmark": {
+  "suite": "duro-v1 + agente",
+  "version": "1",
+  "harness": "benchmarks/mac-pietro/duro.py --sets=math,code,mbpp,mmlu --jobs=1; agente.py; lungo.py --max=62000; omp_agente.py --snello --profile=locale"
+ },
+ "metrics": {
+  "duro_pct": 71.2,
+  "math": 73.3,
+  "humaneval": 93.3,
+  "mbpp": 53.3,
+  "mmlu": 64.3,
+  "n": 59,
+  "secondi_domanda": 66.1,
+  "troncate_pct": 15.3,
+  "agente_pct": 100.0,
+  "agente_secondi_compito": 32.3
+ },
+ "summary": "Ternary-Bonsai-2.5-27B Q2_0: duro n=15 71.2 (42/59); agente 12/12.",
+ "notes": "Con testa MTP (draft-mtp) 15 t/s, con draft-mtp+ngram-mod 22 t/s: sempre meno della meta di REAP-192.",
+ "tags": [
+  "ternario",
+  "nuovi-dicembre"
+ ]
+}
