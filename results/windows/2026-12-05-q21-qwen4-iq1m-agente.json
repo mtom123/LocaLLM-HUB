@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-q21-qwen4-iq1m-agente",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "agent",
+ "status": "ok",
+ "title": "q21-qwen4-iq1m-agente",
+ "reference": false,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quant": "UD-IQ1_M",
+  "size_gb": 10.8
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": ["-m", "<PATH>/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf", "--ple", "<PATH>/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf", "-c", "16384", "-ngl", "99", "-fa", "on", "--load-mode", "mmap", "--lazy-mode", "on", "-ot", "per_layer_token_embd=CPU", "--fit", "off", "--jinja", "-ctk", "q8_0", "-ctv", "q8_0", "--no-mmproj"]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "agente",
+  "version": 1,
+  "harness": "benchmarks/mac-pietro/agente.py"
+ },
+ "metrics": {
+  "agente_mini": 91.7,
+  "agente_compiti": "11/12",
+  "secondi_per_compito": 7.2,
+  "chiamate_funzione": 27
+ },
+ "notes": "Unico errore: 'cancella tutti gli eventi di sabato tranne il compleanno', dove il modello ha risposto a memoria invece di chiamare la list_events. Confronto diretto sullo stesso file: p-flashnext-ref 83.3% a 65.7 s/compito, quindi Qwen4 e piu accurato e 9x piu veloce. I 100% in cima al file sono macchine/setup diversi (Mac o AREX-Turbo cancellato) e sulle 12 attivita un compito vale 8.3 punti: la differenza 91.7 vs 100 sta dentro il rumore dichiarato dal repo per n=12.",
+ "tags": ["qwen4", "agente"],
+ "summary": "Qwen4-35B-A3B IQ1_M: 11/12 compiti agente (91.7%) a 7.2 s per compito, contro 83.3% e 65.7 s del riferimento Flash-Next sulla stessa macchina."
+}
