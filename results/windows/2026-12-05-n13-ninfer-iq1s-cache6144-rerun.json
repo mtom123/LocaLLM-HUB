@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-n13-ninfer-iq1s-cache6144-rerun",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speculative",
+ "status": "ok",
+ "title": "n13-ninfer-iq1s-cache6144-rerun",
+ "reference": false,
+ "model": {
+  "name": "qwen4-35b-a3b",
+  "repo": null,
+  "quant": "UD-IQ1_S",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "NInfer",
+  "version": "2026-12-04.4",
+  "args": [
+   "C:/Users/motti/llm-qwen4/ninfer/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+   "--ngram-table",
+   "C:/Users/motti/llm-qwen4/ninfer/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer",
+   "--model-id",
+   "qwen4-35b-a3b",
+   "--port",
+   "8080",
+   "--max-context",
+   "32768",
+   "--kv-capacity",
+   "auto",
+   "--max-concurrency",
+   "1",
+   "--ngram-residency",
+   "disk",
+   "--ngram-ram-mib",
+   "0",
+   "--kv-dtype",
+   "rk8v4",
+   "--expert-residency",
+   "host",
+   "--expert-host-mib",
+   "6144",
+   "--expert-cache-mib",
+   "6144",
+   "--host-cache-mib",
+   "0",
+   "--spec",
+   "mtp",
+   "--draft-tokens",
+   "2"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 40.9,
+  "tps_media": 39.8,
+  "tps_by_type": {
+   "codice": 37.8,
+   "storia": 33.7,
+   "ragionamento": 43.6,
+   "json": 44.3
+  },
+  "tps_method": "timings",
+  "draft_acceptance_pct": 62.9
+ },
+ "notes": "Ripetizione identica a n09 per stimare il rumore del 39.2 t/s.",
+ "tags": [],
+ "summary": "39.8 t/s medi su 4 tipi di prompt (core-speed v1), 40.9 t/s mediana. Accettazione drafter 62.9%."
+}
