@@ -9,12 +9,12 @@ Notte di test sul nuovo Qwen4-35B-A3B (Apache 2.0, uscito il 4/12/2026). Tutti i
 **Qwen4-35B-A3B UD-IQ1_M e il nuovo modello di riferimento della macchina Windows**, ed e anche
 il piu veloce di quelli provati finora:
 
-| Misura (stessa macchina, stessa notte) | Qwen4 UD-IQ1_M | Qwen4 UD-IQ1_S | Riferimenti storici |
-|---|---:|---:|---|
-| core-speed decode t/s | **35,4** | 32,0 | K2-Horizon 34,9 · DeepSeek 9B 51 |
-| duro (greedy, no think) | **76,1%** (67/88) | 73,9% (65/88) | K2 81,8% (su 44 domande, **set diverso**) |
-| duro con thinking on | **85,2%** (75/88) | n.m. | n.m. |
-| agente (12 compiti) | **91,7%** (11/12) | n.m. | Flash-Next 83,3% |
+| Misura (stessa macchina, stessa notte) | Qwen4 UD-IQ1_M | Qwen4 UD-IQ1_S | NInfer UD-IQ1_S | Riferimenti storici |
+|---|---:|---:|---:|---|
+| core-speed decode t/s | **35,4** | 32,0 | **39,2** (cache 6144) | K2-Horizon 34,9 · DeepSeek 9B 51 |
+| duro (greedy, no think) | **76,1%** (67/88) | 73,9% (65/88) | 72,7% (64/88) | K2 81,8% (su 44 domande, **set diverso**) |
+| duro con thinking on | **85,2%** (75/88) | n.m. | n.m. | n.m. |
+| agente (12 compiti) | **91,7%** (11/12) | n.m. | n.m. | Flash-Next 83,3% |
 
 Il pensiero on vale **+9,1 punti** sul greedy (code 83,3→90,0, mmlu 60,7→78,6): il modello e
 nato per lavori agentici e la modalita pensante va lasciata attiva quando la velocita non e
@@ -44,6 +44,11 @@ Regole che ne derivano (per questa macchina):
    velocita si dimezza. Il three-tier funziona sui banchi da 26 GB di RAM, non su questo.
 3. **MTP depth 1 e il massimo utile**, depth 2 e piu lento, depth 3+ peggio (issue note).
 4. **`--load-mode none` non parte**: la tabella engram da 10,7 GB dovrebbe stare tutta in RAM.
+5. **Il motore conta quanto la quantizzazione**: NInfer con esperti in RAM e cache GPU 6144 MiB
+   arriva a **39,2 t/s** sullo stesso IQ1_S (llama.cpp: 32), a scapito di ~1 punto di duro
+   (72,7 vs 73,9, dentro il rumore). La cache 2048 (27 t/s) e 4096 (37,2) mostrano che e la
+   cache专用的 expert a fare la differenza. NInfer pero accetta solo i suoi `.ninfer`, quindi
+   **non si puo** (senza conversione) abbinare la sua velocita alla qualita di IQ1_M.
 
 ## 3. Limiti reali della macchina (misurati)
 
@@ -60,12 +65,14 @@ Regole che ne derivano (per questa macchina):
 
 ## 4. Problema da tenere d'occhio (GPU)
 
-Durante la notte due modelli (K2-Horizon-7B e DeepSeek-V4.1-distill-9B) hanno prodotto
-ripetuti `CUDA error: an illegal memory access`, confermati nel log di sistema da eventi
-`nvlddmkm 153`. Qwen4 ha invece completato 80+ richieste lunghe senza un errore. Il crash non
-dipende dalla build (succede anche su b12141) ne dalle flag: una singola richiesta breve passa,
-il crash arriva dopo ~1.400-1.800 token generati. Aprire gli occhi: potrebbe essere driver
-(aggiornamento/reinstall) o un problema hardware che inizia a manifestarsi.
+Durante la notte **tre modelli** (K2-Horizon-7B, DeepSeek-V4.1-distill-9B e Bonsai-2.5-27B)
+hanno prodotto ripetuti `CUDA error: an illegal memory access`, confermati nel log di sistema
+da eventi `nvlddmkm 153`. Qwen4 ha invece completato 80+ richieste lunghe e i benchmark interi
+senza un errore. Il crash non dipende dalla build (succede anche su b12141) ne dalle flag: una
+singola richiesta breve passa, il crash arriva dopo ~1.400-1.800 token generati. **Aprire gli
+occhi**: potrebbe essere driver (reinstall con DDU) o un problema hardware che inizia a
+manifestarsi. Conseguenza pratica: stasera non si possono rieseguire i modelli di riferimento
+per un confronto di qualita testa a testa.
 
 ## 5. Come sono stati fatti i test
 
