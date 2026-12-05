@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-n06-ninfer-iq1m-gguf-cache4096",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speculative",
+ "status": "failed",
+ "title": "NInfer su GGUF Unsloth IQ1_M + host experts + cache 4096",
+ "reference": false,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "quant": "UD-IQ1_M"
+ },
+ "engine": {
+  "name": "NInfer",
+  "version": "2026-12-04.4"
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1
+ },
+ "metrics": {},
+ "notes": "Failed: server non pronto entro il timeout",
+ "tags": [],
+ "summary": "Test fallito: server non pronto entro il timeout."
+}
