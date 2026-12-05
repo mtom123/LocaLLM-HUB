@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-q12-llama-iq1s-loadmode-none",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speed",
+ "status": "failed",
+ "title": "Qwen4 IQ1_S load-mode none (no mmap)",
+ "reference": false,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "quant": "UD-IQ1_S"
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001"
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1
+ },
+ "metrics": {},
+ "notes": "Failed: speedtest non riuscito",
+ "tags": [],
+ "summary": "Test fallito: speedtest non riuscito."
+}

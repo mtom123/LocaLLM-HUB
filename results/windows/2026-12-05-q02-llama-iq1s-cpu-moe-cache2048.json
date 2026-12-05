@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-q02-llama-iq1s-cpu-moe-cache2048",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speed",
+ "status": "ok",
+ "title": "q02-llama-iq1s-cpu-moe-cache2048",
+ "reference": false,
+ "model": {
+  "name": "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+  "repo": null,
+  "quant": "UD-IQ1_S",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-m",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+   "-c",
+   "16384",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--fit",
+   "off",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "--no-mmproj",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "2048",
+   "--moe-cache-cpu-share",
+   "0.95",
+   "--port",
+   "8080"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 17.9,
+  "tps_media": 17.7,
+  "tps_by_type": {
+   "codice": 16.0,
+   "storia": 18.5,
+   "ragionamento": 17.9,
+   "json": 18.4
+  },
+  "tps_method": "timings"
+ },
+ "notes": "Three-tier: esperti in RAM + cache calda in VRAM; cpu-share 0.95 misurato +24% su 3060.",
+ "tags": [],
+ "summary": "17.7 t/s medi su 4 tipi di prompt (core-speed v1), 17.9 t/s mediana."
+}

@@ -1,0 +1,76 @@
+{
+    "schema":  1,
+    "id":  "2026-12-05-q01-llama-iq1s-baseline",
+    "platform":  "windows",
+    "author":  "Tommaso",
+    "date":  "2026-12-05",
+    "category":  "speed",
+    "status":  "ok",
+    "title":  "q01-llama-iq1s-baseline",
+    "reference":  false,
+    "model":  {
+                  "name":  "Qwen4-35B-A3B UD-IQ1_S",
+                  "repo":  null,
+                  "quant":  "UD-IQ1_S",
+                  "size_gb":  null
+              },
+    "engine":  {
+                   "name":  "llama.cpp",
+                   "version":  "b13001",
+                   "args":  [
+                                "-m",
+                                "Qwen4-35B-A3B UD-IQ1_S",
+                                "-c",
+                                "16384",
+                                "-ngl",
+                                "99",
+                                "-fa",
+                                "on",
+                                "--load-mode",
+                                "mmap",
+                                "--lazy-mode",
+                                "on",
+                                "-ot",
+                                "per_layer_token_embd=CPU",
+                                "--fit",
+                                "off",
+                                "--jinja",
+                                "--reasoning",
+                                "off",
+                                "-ctk",
+                                "q8_0",
+                                "-ctv",
+                                "q8_0",
+                                "--no-mmproj",
+                                "--port",
+                                "8080"
+                            ]
+               },
+    "hardware":  {
+                     "gpu":  "NVIDIA RTX 3060 12GB",
+                     "ram_gb":  16.0,
+                     "os":  "Windows 11"
+                 },
+    "benchmark":  {
+                      "suite":  "core-speed",
+                      "version":  1,
+                      "harness":  "tools/speedtest.py"
+                  },
+    "metrics":  {
+                    "decode_tps_1":  32.8,
+                    "tps_media":  32.0,
+                    "tps_by_type":  {
+                                        "codice":  29.8,
+                                        "storia":  32.5,
+                                        "ragionamento":  33.2,
+                                        "json":  32.7
+                                    },
+                    "tps_method":  "timings"
+                },
+    "notes":  "Baseline: pesi in VRAM (9.75GB), tabella engram in RAM letta su SSD. Test su SSD C:.",
+    "tags":  [
+
+             ],
+    "summary":  "32.0 t/s medi su 4 tipi di prompt (core-speed v1), 32.8 t/s mediana."
+}
+

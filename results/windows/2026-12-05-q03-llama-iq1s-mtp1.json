@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-q03-llama-iq1s-mtp1",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speculative",
+ "status": "ok",
+ "title": "q03-llama-iq1s-mtp1",
+ "reference": false,
+ "model": {
+  "name": "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+  "repo": null,
+  "quant": "UD-IQ1_S",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-m",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+   "-c",
+   "16384",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--fit",
+   "off",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "--no-mmproj",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "2048",
+   "--moe-cache-cpu-share",
+   "0.95",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1",
+   "--spec-draft-n-ubatch",
+   "64",
+   "-ctkd",
+   "q8_0",
+   "-ctvd",
+   "q8_0",
+   "--min-p",
+   "0.01",
+   "--presence-penalty",
+   "1.5",
+   "--port",
+   "8080"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 21.4,
+  "tps_media": 21.4,
+  "tps_by_type": {
+   "codice": 19.1,
+   "storia": 19.6,
+   "ragionamento": 23.3,
+   "json": 23.7
+  },
+  "tps_method": "timings",
+  "draft_acceptance_pct": 82.7
+ },
+ "notes": "MTP depth 1 con esperti in CPU; depth 2 misurato piu lento in questo regime.",
+ "tags": [],
+ "summary": "21.4 t/s medi su 4 tipi di prompt (core-speed v1), 21.4 t/s mediana. Accettazione drafter 82.7%."
+}

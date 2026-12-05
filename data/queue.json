@@ -1,5 +1,118 @@
 {
- "platform": "windows",
- "updated": "2026-11-11",
- "items": []
+  "platform": "windows",
+  "updated": "2026-12-05",
+  "items": [
+    {
+      "platform": "windows",
+      "order": 1,
+      "name": "Qwen4 IQ1_S llama.cpp b13001, engram su SSD, base",
+      "kind": "speed",
+      "why": "Baseline onesta del nuovo mainline; pesi ~9.8 GB in VRAM, tabella n-gram da SSD."
+    },
+    {
+      "platform": "windows",
+      "order": 2,
+      "name": "Qwen4 IQ1_S llama.cpp + MTP depth 2",
+      "kind": "speculative",
+      "why": "Unsloth riporta 1.3x decode con MTP integrato; verificare accettazione su core-speed."
+    },
+    {
+      "platform": "windows",
+      "order": 3,
+      "name": "Qwen4 IQ2_XS llama.cpp base e con MTP",
+      "kind": "speed",
+      "why": "93.8% qualita Unsloth vs 89.6% di IQ1_S: probabile miglior compromesso su 12 GB."
+    },
+    {
+      "platform": "windows",
+      "order": 4,
+      "name": "Qwen4 IQ3_XXS llama.cpp con cache expert",
+      "kind": "speed",
+      "why": "94.8% qualita; 17.2 GB di pesi richiedono offload/cache, da misurare."
+    },
+    {
+      "platform": "windows",
+      "order": 5,
+      "name": "NInfer Qwen4 IQ1_S device experts + tabella n-gram SSD",
+      "kind": "speed",
+      "why": "Motore C++/CUDA dedicato a qwen4_exp; confronto diretto con llama.cpp."
+    },
+    {
+      "platform": "windows",
+      "order": 6,
+      "name": "NInfer Qwen4 IQ1_S host experts + cache GPU 2/4/6 GB",
+      "kind": "speed",
+      "why": "La cache expert di NInfer e storicamente il maggior guadagno su schede consumer."
+    },
+    {
+      "platform": "windows",
+      "order": 7,
+      "name": "NInfer Qwen4 IQ1_S KV int8 / rk8v4 e MTP 2-3 draft",
+      "kind": "speculative",
+      "why": "Specificare quanto contano KV quantizzato e profondita di draft."
+    },
+    {
+      "platform": "windows",
+      "order": 8,
+      "name": "NInfer Qwen4 UD-IQ4_XS host experts + cache",
+      "kind": "speed",
+      "why": "20.2 GiB di artifact: qualita 95.2% se la cache regge su 12 GB."
+    },
+    {
+      "platform": "windows",
+      "order": 9,
+      "name": "Strata Qwen4 Compact 11.49 GB baseline con MTP",
+      "kind": "speed",
+      "why": "Pack quantizzato-aware fatto apposta per schede 12 GB."
+    },
+    {
+      "platform": "windows",
+      "order": 10,
+      "name": "Strata Compact + STRATA_ROUTE_RESIDENT_RANKS=1-7 e MTP_DROP_TAIL",
+      "kind": "speed",
+      "why": "Config 12 GB verificata da community: 225-240 t/s con codice valido; rank-0 esatto e obbligatorio."
+    },
+    {
+      "platform": "windows",
+      "order": 11,
+      "name": "Strata Compact 64K stable peak e 512K lossless",
+      "kind": "speed",
+      "why": "Due compromessi contexto/qualita misurati su RTX 3080 Ti 12 GB."
+    },
+    {
+      "platform": "windows",
+      "order": 12,
+      "name": "Strata Balanced 22.64 GB con PLE su SSD",
+      "kind": "speed",
+      "why": "96.8% next-word vs BF16: se streaming e abbastanza veloce vale il download extra."
+    },
+    {
+      "platform": "windows",
+      "order": 13,
+      "name": "Duello finale: top 3 per t/s su duro (44 domande)",
+      "kind": "quality",
+      "why": "La velocita non basta: verificare che non sia pagata in intelligenza; confronto con K2-Horizon 81.8%."
+    },
+    {
+      "platform": "windows",
+      "order": 14,
+      "name": "Harness agente reale sul config vincitore",
+      "kind": "agent",
+      "why": "Qwen4 e dichiarato forte su agentic: prova con opencode/duro agentico."
+    },
+    {
+      "platform": "windows",
+      "order": 15,
+      "name": "Prova forks Speedy / momoe se supportano Qwen4",
+      "kind": "research",
+      "why": "Fork di Strata con kernel ottimizzati; valutare solo se il tempo avanza."
+    },
+    {
+      "platform": "windows",
+      "order": 16,
+      "name": "Fallback step 5 preview via NVIDIA NIM se si raggiunge un rate limit",
+      "kind": "other",
+      "why": "Piano B per non bloccare la notte se HF/GitHub o l'inferenza locale batteranno un limite."
+    }
+  ]
 }

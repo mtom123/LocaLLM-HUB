@@ -25,6 +25,19 @@ ROOT = Path(__file__).resolve().parent.parent
 PROTO = json.loads((ROOT / 'benchmarks' / 'core-speed' / 'prompts.json').read_text(encoding='utf-8'))
 
 
+def clean_args(text):
+    """I risultati sono pubblici: nessun percorso con il nome utente nei file JSON."""
+    home = str(Path.home()).replace('\\', '/')
+    parts = [p for p in home.split('/') if p]
+    if len(parts) >= 2:
+        text = text.replace(str(Path.home()), '<PATH>')
+        text = text.replace(home, '<PATH>')
+        text = text.replace(home.replace('/', '\\'), '<PATH>')
+        text = re.sub(r'(?i)([A-Z]:/Users/)[^/]+', r'\1<utente>', text)
+        text = re.sub(r'(?i)([A-Z]:\\Users\\)[^\\]+', r'\1<utente>', text)
+    return text
+
+
 def chat(base, model, prompt, seed, key=None):
     body = {'model': model, 'messages': [{'role': 'user', 'content': prompt}], 'max_tokens': PROTO['max_tokens'],
             'temperature': PROTO['temperature'], 'seed': seed, 'stream': False}
