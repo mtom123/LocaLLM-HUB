@@ -11,7 +11,7 @@ il piu veloce di quelli provati finora:
 
 | Misura (stessa macchina, stessa notte) | Qwen4 UD-IQ1_M | Qwen4 UD-IQ1_S | NInfer UD-IQ1_S | Riferimenti storici |
 |---|---:|---:|---:|---|
-| core-speed decode t/s | **35,4** | 32,0 | **39,2** (cache 6144) | K2-Horizon 34,9 · DeepSeek 9B 51 |
+| core-speed decode t/s | 35,4–36,3 | 32,0 | **39,2–39,8** (cache 6144/7168) | K2-Horizon 34,9 · DeepSeek 9B 51 |
 | duro (greedy, no think) | **76,1%** (67/88) | 73,9% (65/88) | 72,7% (64/88) | K2 81,8% (su 44 domande, **set diverso**) |
 | duro con thinking on | **85,2%** (75/88) | n.m. | n.m. | n.m. |
 | agente (12 compiti) | **91,7%** (11/12) | n.m. | n.m. | Flash-Next 83,3% |
