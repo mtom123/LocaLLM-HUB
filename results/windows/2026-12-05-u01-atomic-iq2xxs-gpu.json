@@ -1,0 +1,36 @@
+{
+    "schema":  1,
+    "id":  "2026-12-05-u01-atomic-iq2xxs-gpu",
+    "platform":  "windows",
+    "author":  "Tommaso",
+    "date":  "2026-12-05",
+    "category":  "speed",
+    "status":  "failed",
+    "title":  "AtomicChat Uncensored AD-IQ2_XXS su GPU 12GB",
+    "reference":  false,
+    "model":  {
+                  "name":  "Qwen4-35B-A3B",
+                  "quant":  "AD-IQ2_XXS"
+              },
+    "engine":  {
+                   "name":  "llama.cpp",
+                   "version":  "b13001"
+               },
+    "hardware":  {
+                     "gpu":  "NVIDIA RTX 3060 12GB",
+                     "ram_gb":  16,
+                     "os":  "Windows 11"
+                 },
+    "benchmark":  {
+                      "suite":  "core-speed",
+                      "version":  1
+                  },
+    "metrics":  {
+
+                },
+    "notes":  "Crash GPU riproducibile con nvlddmkm 153: CUDA error illegal memory access dopo ~55s e 13 token generati. E il quarto modello con quant non-standard che crashato su questa scheda (K2, DeepSeek-9B, Bonsai, ora AtomicChat AD-IQ2_XXS). La quant Unsloth UD-IQ1_S/IQ1_M resta l unica stabile.",
+    "tags":  [
+
+             ],
+    "summary":  "Test fallito: crash CUDA (illegal memory access) su RTX 3060, con evento nvlddmkm 153 nel log di sistema."
+}
