@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-q13-llama-iq1s-mtp1-pmin075",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speculative",
+ "status": "ok",
+ "title": "q13-llama-iq1s-mtp1-pmin075",
+ "reference": false,
+ "model": {
+  "name": "<PATH>\\llm-qwen4\\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+  "repo": null,
+  "quant": "UD-IQ1_S",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-m",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+   "-c",
+   "16384",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--fit",
+   "off",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "--no-mmproj",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1",
+   "--spec-draft-p-min",
+   "0.75",
+   "--spec-draft-n-ubatch",
+   "64",
+   "-ctkd",
+   "q8_0",
+   "-ctvd",
+   "q8_0",
+   "--port",
+   "8080"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 33.0,
+  "tps_media": 31.7,
+  "tps_by_type": {
+   "codice": 32.3,
+   "storia": 25.7,
+   "ragionamento": 33.2,
+   "json": 35.6
+  },
+  "tps_method": "timings",
+  "draft_acceptance_pct": 97.1
+ },
+ "notes": "q10/q11 hanno dato 34.4/33.8 t/s ma con un HTTP 500 a fine giro (bug noto MTP+CUDA). La soglia p-min 0.75 e il rimedio riportato su setup dual-3060.",
+ "tags": [],
+ "summary": "31.7 t/s medi su 4 tipi di prompt (core-speed v1), 33.0 t/s mediana. Accettazione drafter 97.1%."
+}

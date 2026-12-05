@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-q16-llama-iq1m-baseline",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speed",
+ "status": "ok",
+ "title": "q16-llama-iq1m-baseline",
+ "reference": false,
+ "model": {
+  "name": "<PATH>\\llm-qwen4\\Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+  "repo": null,
+  "quant": "UD-IQ1_M",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-m",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+   "--ple",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+   "-c",
+   "16384",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--fit",
+   "off",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "--no-mmproj",
+   "--port",
+   "8080"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 36.3,
+  "tps_media": 35.4,
+  "tps_by_type": {
+   "codice": 34.3,
+   "storia": 34.0,
+   "ragionamento": 36.5,
+   "json": 36.7
+  },
+  "tps_method": "timings"
+ },
+ "notes": "IQ1_M: 93.4% di accuratezza secondo Unsloth (+3.8pp su IQ1_S) con lo stesso ingombro. Riusa la tabella engram di IQ1_S.",
+ "tags": [],
+ "summary": "35.4 t/s medi su 4 tipi di prompt (core-speed v1), 36.3 t/s mediana."
+}

@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-f01-k2horizon-crash-b13001",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "other",
+ "status": "failed",
+ "title": "K2-Horizon-7B Q8_0 crasha su b13001 e su b12141",
+ "reference": false,
+ "model": {
+  "name": "K2-Horizon-7B Q8_0",
+  "repo": null,
+  "quant": "Q8_0",
+  "size_gb": 8.92
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001 e b12141",
+  "args": ["-m", "<PATH>/K2-Horizon-7B-Q8_0.gguf", "-c", "8192", "-ngl", "99", "--jinja", "--reasoning", "off"]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "duro",
+  "version": 1,
+  "harness": "benchmarks/windows-fabbrica/duro/duro.py"
+ },
+ "metrics": {},
+ "notes": "Tentato 3 volte (b13001 con -fa on -ctk q8_0, b13001 con -fa off -ctv f16, b12141 con -fa on). In tutti i casi: 'CUDA error: an illegal memory access was encountered' dopo 2-3 richieste, circa 1.400-1.800 token generati. Il KV q8_0 richiede flash_attn (-fa on), che su questo modello produce l'errore. Una singola richiesta breve funziona. Conclusione: non e possibile oggi rieseguire il campione 81.8% dello stesso benchmark, quindi il confronto con Qwen4 resta limitato dai fallimenti del campione, non dai numeri.",
+ "tags": ["k2-horizon", "crash", "cuda"],
+ "summary": "Il modello campione del lab (81.8% su 44 domande) non e piu eseguibile: crash CUDA riproducibile su due build di llama.cpp. Il confronto odierno di qualita usa un altro riferimento."
+}
