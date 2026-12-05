@@ -71,18 +71,18 @@
   "harness": "tools/speedtest.py"
  },
  "metrics": {
-  "decode_tps_1": 31.9,
-  "tps_media": 31.1,
+  "decode_tps_1": 32.6,
+  "tps_media": 31.2,
   "tps_by_type": {
-   "codice": 31.4,
-   "storia": 24.2,
-   "ragionamento": 32.8,
-   "json": 35.9
+   "codice": 31.8,
+   "storia": 24.5,
+   "ragionamento": 33.0,
+   "json": 35.6
   },
   "tps_method": "timings",
   "draft_acceptance_pct": 97.5
  },
  "notes": "Se IQ1_M tiene la VRAM, e il punto qualita/velocita migliore.",
  "tags": [],
- "summary": "31.1 t/s medi su 4 tipi di prompt (core-speed v1), 31.9 t/s mediana. Accettazione drafter 97.5%."
+ "summary": "31.2 t/s medi su 4 tipi di prompt (core-speed v1), 32.6 t/s mediana. Accettazione drafter 97.5%."
 }
