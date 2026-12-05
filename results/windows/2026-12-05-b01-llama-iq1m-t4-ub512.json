@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-b01-llama-iq1m-t4-ub512",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "speed",
+ "status": "ok",
+ "title": "b01-llama-iq1m-t4-ub512",
+ "reference": false,
+ "model": {
+  "name": "<PATH>\\llm-qwen4\\Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+  "repo": null,
+  "quant": "UD-IQ1_M",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-m",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+   "--ple",
+   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+   "-c",
+   "16384",
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--fit",
+   "off",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "--no-mmproj",
+   "-t",
+   "4",
+   "-b",
+   "512",
+   "-ub",
+   "512",
+   "--cache-ram",
+   "0",
+   "--port",
+   "8080"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 36.2,
+  "tps_media": 36.0,
+  "tps_by_type": {
+   "codice": 32.4,
+   "storia": 34.7,
+   "ragionamento": 37.5,
+   "json": 39.2
+  },
+  "tps_method": "timings"
+ },
+ "notes": "Meno thread CPU e ubatch piu piccolo: l'engram viene letto dal thread CPU, meno contenzione potrebbe aiutare.",
+ "tags": [],
+ "summary": "36.0 t/s medi su 4 tipi di prompt (core-speed v1), 36.2 t/s mediana."
+}
