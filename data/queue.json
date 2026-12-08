@@ -1,7 +1,14 @@
 {
   "platform": "windows",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "items": [
+    {
+      "platform": "windows",
+      "order": 0,
+      "name": "ISTA-DASLab GSQ-RCO IQ3_XXS (100.2% BF16) + MTP aggiornato 7/12",
+      "kind": "speed",
+      "why": "Quant non-uniformeGSQ+RCO a 3.25 bpw, 14.03GB in VRAM. Nuovo MTP del 7/12 (mai testato). Verificare i t/s e se i 47 t/s a 262K della community sono reali su 16GB RAM."
+    },
     {
       "platform": "windows",
       "order": 1,

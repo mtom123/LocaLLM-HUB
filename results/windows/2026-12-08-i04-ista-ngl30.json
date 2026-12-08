@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "id": "2026-12-08-i04-ista-ngl30",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-08",
+ "category": "speed",
+ "status": "ok",
+ "title": "i04-ista-ngl30",
+ "reference": false,
+ "model": {
+  "name": "<PATH>\\llm-qwen4\\ista\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "repo": null,
+  "quant": "GSQ-RCO IQ3_XXS",
+  "size_gb": null
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-m",
+   "C:/Users/motti/llm-qwen4/ista/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+   "--ple",
+   "C:/Users/motti/llm-qwen4/ista/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+   "-c",
+   "16384",
+   "-ngl",
+   "30",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--fit",
+   "off",
+   "--jinja",
+   "--reasoning",
+   "off",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "--no-mmproj",
+   "--port",
+   "8080"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1,
+  "harness": "tools/speedtest.py"
+ },
+ "metrics": {
+  "decode_tps_1": 18.0,
+  "tps_media": 17.7,
+  "tps_by_type": {
+   "codice": 16.1,
+   "storia": 17.2,
+   "ragionamento": 18.4,
+   "json": 19.1
+  },
+  "tps_method": "timings"
+ },
+ "notes": "部分 offload: 30 layer su GPU, 10 in RAM. Cerca il punto in cui la VRAM basta senza passare a --cpu-moe.",
+ "tags": [],
+ "summary": "17.7 t/s medi su 4 tipi di prompt (core-speed v1), 18.0 t/s mediana."
+}

@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "id": "2026-12-08-i01-ista-iq3xxs-baseline",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-08",
+ "category": "speed",
+ "status": "failed",
+ "title": "ISTA GSQ-RCO IQ3_XXS baseline (MTP nuovo, no spec)",
+ "reference": false,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "quant": "GSQ-RCO IQ3_XXS"
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001"
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "core-speed",
+  "version": 1
+ },
+ "metrics": {},
+ "notes": "Failed: server non pronto entro il timeout",
+ "tags": [],
+ "summary": "Test fallito: server non pronto entro il timeout."
+}
