@@ -9,8 +9,8 @@
  "title": "l03-llama-b13070-ista-ngl30",
  "reference": false,
  "model": {
-  "name": "<PATH>\\llm-qwen4\\ista\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
-  "repo": null,
+  "name": "Qwen4-35B-A3B",
+  "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
   "quant": "GSQ-RCO IQ3_XXS",
   "size_gb": null
  },
@@ -19,9 +19,9 @@
   "version": "b13070",
   "args": [
    "-m",
-   "C:/Users/motti/llm-qwen4/ista/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+   "<PATH>/llm-qwen4/ista/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
    "--ple",
-   "C:/Users/motti/llm-qwen4/ista/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+   "<PATH>/llm-qwen4/ista/Qwen4-35B-A3B-ngram-Q8_0.gguf",
    "-c",
    "16384",
    "-ngl",

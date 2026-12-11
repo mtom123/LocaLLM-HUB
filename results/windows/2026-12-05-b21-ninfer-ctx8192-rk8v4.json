@@ -9,8 +9,8 @@
  "title": "b21-ninfer-ctx8192-rk8v4",
  "reference": false,
  "model": {
-  "name": "local",
-  "repo": null,
+  "name": "Qwen4-35B-A3B",
+  "repo": "WaveCut/Qwen4-35B-A3B-ninfer",
   "quant": "UD-IQ1_S",
   "size_gb": null
  },
@@ -18,9 +18,9 @@
   "name": "NInfer",
   "version": "2026-12-04.4",
   "args": [
-   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
+   "<PATH>/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-ninfer-v3.ninfer",
    "--ngram-table",
-   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer",
+   "<PATH>/llm-qwen4/Qwen4-35B-A3B-ngram-table-IQ4_NL-ninfer-v3.ninfer",
    "--model-id",
    "local",
    "--port",

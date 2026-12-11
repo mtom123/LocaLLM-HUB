@@ -1,21 +1,24 @@
-# Modello attivo — K2-Horizon-7B Q8_0 (unico campione)
+# Modello attivo — Qwen4-35B-A3B (aggiornato 11 dicembre 2026)
 
-Aggiornato 19 novembre 2026. Dopo 300+ esperimenti, il lab è stato consolidato su UN solo modello.
+Dopo la sessione di dicembre su RTX 3060 12 GB + 16 GB RAM, **Qwen4-35B-A3B** sostituisce K2-Horizon-7B (che ora va in crash CUDA `nvlddmkm 153` su questa scheda) come riferimento della macchina Windows.
 
-## Campione: IFM/K2-Horizon-7B Q8_0
-- File: `C:\Users\motti\llm\fabbrica\modelli\k2-horizon\K2-Horizon-7B-Q8_0.gguf` (8,92 GB)
-- Duro: **81,8%** (36/44) — math 86,7 · code 86,7 · mmlu 71,4
-- Velocità: **34,9 t/s**, 11,1 s/domanda (vs 20,9 t/s e 40 s del vecchio Qwen27B)
-- Caricato con: `-ngl 99 -fa on -c 8192 -np 1`
-- Perché: miglior compromesso qualità/velocità; a −2,3 pp dal migliore in qualità è 1,7× più veloce e 3,6× più reattivo per domanda.
+## Campione attuale (qualità/equilibrio): `Qwen4-35B-A3B UD-IQ1_M` (`llama.cpp b13001`)
+- **Duro (88 domande):** **76,1%** greedy (67/88) → **85,2% con thinking ON** (75/88 — code 90,0 · math 86,7 · mmlu 78,6)
+- **Agente (12 compiti):** **91,7%** (11/12) a 7,2 s/compito (vs 83,3% / 65,7 s di Flash-Next)
+- **Velocità (`core-speed`):** **35,4–36,4 t/s** (pesi in VRAM, tabella Engram su SSD)
+- **Contesto lungo:** 64K verificato (2/2 aghi, prefill 711 t/s, decode 13,3 t/s); limite VRAM oltre ~100K su `llama.cpp`
+- **Dettagli completi:** [docs/TROVATE-2026-12-05-QWEN4.md](TROVATE-2026-12-05-QWEN4.md)
 
-## Vecchi campioni (CANCELLATI il 19/11 per liberare spazio)
-Qwen3.8-35B-A3B empero IQ2_M (77,3% @72 t/s) · Qwen3.8-27B UD-IQ2_XS + LoRA pi (84,1% @21 t/s) · Mellum 2.1 (61,4% @100 t/s) · AREX-Turbo (72,7% @71 t/s) · Ternary-Bonsai-2 · ThinkPRM · SenseNova-Loop + fork · GSQ-RCO · IQ3_M.
+## Alternativa velocità massima (misurata finora): `Qwen4-35B-A3B UD-IQ1_S` (`NInfer 2026-12-04.4`)
+- **Velocità:** **39,2–39,8 t/s** (host experts + cache GPU 6144–8192 MiB + KV `rk8v4`)
+- **Duro (88 domande, greedy):** **72,7%** (64/88)
 
-## Lezioni che restano (non ripetere)
-- Greedy T=0 vince sul duro a risposta chiusa (EMNLP 2026); i preset "no greedy" valgono per generazioni lunghe.
-- LoRA pi-adapted: addestrato per tool-use con thinking off; degrada su QA chiusa e con base 2-bit. I +25 pp sono reali solo su SWE-bench/Terminal-Bench con container.
-- Mai due server LLM insieme su 16 GB RAM → OOM.
-- n=15 è direzionale; differenze <3 pp = rumore. Drift gate: 3 run identici danno lo stesso risultato.
-- b12141 è l'engine pinned; b12244 regredisce del 80%.
-- MTP/KV-q4/self-consistency/IQ3_M/Flash-Next/router-gate: tutti flop documentati.
+## Candidati in coda (dicembre 2026)
+- **ISTA-DASLab `GSQ-RCO-IQ3_XXS`** (3,25 bpw, 100,2% BF16, nuovo MTP 7/12): su `llama.cpp b13001 --cpu-moe + MTP3` fa 24,2 t/s (`b13070` regredisce a 18 t/s), vedi [docs/ISTA-GSQ-RCO-2026-12-08.md](ISTA-GSQ-RCO-2026-12-08.md). Da testare su **PolyStrata**, **Strata 0.2.29 (engine 0.1.77)**, **NInfer aggiornato** e **Magnitude** per superare i 50 t/s con qualità 3-bit.
+
+## Lezioni confermate (non ripetere)
+- **Disco SSD obbligatorio per Engram/PLE:** su HDD meccanico (D:) il server non diventa pronto.
+- **No `--cpu-moe` su `llama.cpp` con 16 GB RAM:** dimezza la velocità (~18–21 t/s) per paging.
+- **MAI due server LLM insieme su 16 GB RAM → OOM.**
+- **`llama.cpp b13070` regredisce su Qwen4:** restare su `b13001` finché non verificato un fix.
+- **Stabilità GPU:** K2-Horizon-7B, DeepSeek-V4.1-distill-9B, Bonsai-2.5-27B e AtomicChat AD-IQ2_XXS hanno generato crash `nvlddmkm 153` ([docs/DIAGNOSI-GPU-2026-12-05.md](DIAGNOSI-GPU-2026-12-05.md)); Qwen4 è risultato 100% stabile.

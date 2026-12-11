@@ -9,8 +9,8 @@
  "title": "n01-ninfer-iq1s-device",
  "reference": false,
  "model": {
-  "name": "qwen4-35b-a3b",
-  "repo": null,
+  "name": "Qwen4-35B-A3B",
+  "repo": "WaveCut/Qwen4-35B-A3B-ninfer",
   "quant": "UD-IQ1_S",
   "size_gb": null
  },

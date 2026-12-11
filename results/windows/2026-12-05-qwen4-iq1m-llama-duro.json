@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-qwen4-iq1m-llama-duro",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "quality-suite-s",
+ "status": "ok",
+ "title": "Qwen4-35B-A3B UD-IQ1_M (llama.cpp) - duro greedy (88 domande)",
+ "reference": false,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quant": "UD-IQ1_M",
+  "size_gb": 20.81
+ },
+ "engine": {
+  "name": "llama.cpp",
+  "version": "b13001",
+  "args": [
+   "-ngl",
+   "99",
+   "-fa",
+   "on",
+   "--load-mode",
+   "mmap",
+   "--lazy-mode",
+   "on",
+   "-ot",
+   "per_layer_token_embd=CPU",
+   "--reasoning",
+   "off"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "duro-v1",
+  "version": 1,
+  "harness": "benchmarks/windows-fabbrica/duro/duro.py"
+ },
+ "metrics": {
+  "duro_totale_pct": 76.1,
+  "duro_corrette": "67/88",
+  "duro_code_pct": 83.3,
+  "duro_math_pct": 83.3,
+  "duro_mmlu_pct": 60.7,
+  "troncate_pct": 3.4,
+  "secondi_per_domanda": 10.5,
+  "n": 88
+ },
+ "summary": "Qwen4-35B-A3B UD-IQ1_M su llama.cpp b13001 (greedy, no think): 76.1% (67/88) sul duro — code 83.3%, math 83.3%, mmlu 60.7%, 10.5 s/domanda.",
+ "notes": "Esportato da benchmarks/windows-fabbrica/duro/duro-risultati.jsonl (label Q2-qwen4-iq1m-greedy; confermato identico 67/88 in Q4-qwen4-iq1m-lungo).",
+ "tags": [
+  "duro",
+  "qualita",
+  "qwen4"
+ ]
+}

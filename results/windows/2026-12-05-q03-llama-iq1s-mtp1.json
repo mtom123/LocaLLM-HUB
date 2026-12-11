@@ -9,8 +9,8 @@
  "title": "q03-llama-iq1s-mtp1",
  "reference": false,
  "model": {
-  "name": "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
-  "repo": null,
+  "name": "Qwen4-35B-A3B",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
   "quant": "UD-IQ1_S",
   "size_gb": null
  },
@@ -19,7 +19,7 @@
   "version": "b13001",
   "args": [
    "-m",
-   "C:/Users/motti/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+   "<PATH>/llm-qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
    "-c",
    "16384",
    "-ngl",

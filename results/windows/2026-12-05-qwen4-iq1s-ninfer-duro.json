@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "id": "2026-12-05-qwen4-iq1s-ninfer-duro",
+ "platform": "windows",
+ "author": "Tommaso",
+ "date": "2026-12-05",
+ "category": "quality-suite-s",
+ "status": "ok",
+ "title": "Qwen4-35B-A3B UD-IQ1_S (NInfer) - duro greedy (88 domande)",
+ "reference": false,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "repo": "WaveCut/Qwen4-35B-A3B-ninfer",
+  "quant": "UD-IQ1_S",
+  "size_gb": 20.8
+ },
+ "engine": {
+  "name": "NInfer",
+  "version": "2026-12-04.4",
+  "args": [
+   "--expert-residency",
+   "host",
+   "--expert-cache-mib",
+   "6144",
+   "--ngram-residency",
+   "disk"
+  ]
+ },
+ "hardware": {
+  "gpu": "NVIDIA RTX 3060 12GB",
+  "ram_gb": 16.0,
+  "os": "Windows 11"
+ },
+ "benchmark": {
+  "suite": "duro-v1",
+  "version": 1,
+  "harness": "benchmarks/windows-fabbrica/duro/duro.py"
+ },
+ "metrics": {
+  "duro_totale_pct": 72.7,
+  "duro_corrette": "64/88",
+  "duro_code_pct": 66.7,
+  "duro_math_pct": 83.3,
+  "duro_mmlu_pct": 67.9,
+  "troncate_pct": 5.7,
+  "secondi_per_domanda": 9.1,
+  "n": 88
+ },
+ "summary": "Qwen4-35B-A3B UD-IQ1_S su NInfer (cache 6144 MiB, greedy): 72.7% (64/88) sul duro, ~1.2 pp sotto llama.cpp sullo stesso quant (73.9%), ma piu veloce (9.1 s/domanda, ~39.8 t/s).",
+ "notes": "Esportato da benchmarks/windows-fabbrica/duro/duro-risultati.jsonl (label Q7-ninferiq1s-greedy). Differenza dentro il rumore statistico ma code cala da 73.3% a 66.7%.",
+ "tags": [
+  "duro",
+  "qualita",
+  "ninfer",
+  "qwen4"
+ ]
+}
